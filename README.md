@@ -2,7 +2,7 @@
 
 Team project for the Recommender Systems course (Tampere University).
 
-> Work in progress: Parts 1 and 2.
+Parts 1, 2 and 3 (Part 3: Track A, diversity and popularity bias).
 
 ## Requirements
 
@@ -68,11 +68,12 @@ One command reproduces every number and figure (written to `results/` and `figur
 python run_all.py --data-dir data/ml-1m
 ```
 
-The run takes about 30 minutes on a laptop CPU, most of it Mult-VAE training.
+The run takes about 40 minutes on a laptop CPU, most of it Mult-VAE training (Parts 2 and 3).
 
 To leave Mult-VAE out (for a quick check, or on a machine without torch, such as an Intel Mac,
 for which torch 2.5.1 is not available), add `--skip-mult-vae`. `results/results.csv` then has
-no Mult-VAE rows, so the report's numbers always come from the full command above.
+no Mult-VAE rows and no Part 3 rows (Part 3 re-ranks Mult-VAE), so the report's numbers always
+come from the full command above.
 
 ```bash
 python run_all.py --data-dir data/ml-1m --skip-mult-vae
@@ -86,3 +87,14 @@ literal implementation of the formula, runs with `python -m tests.check_markov`.
 
 Part 2 models: Mult-VAE (`src/mult_vae.py`, RecPack), the Markov chain (`src/markov.py`,
 self-implemented) and ALS matrix factorization (`src/als.py`, the `implicit` library).
+## Part 3 (Track A): MMR diversity re-ranking
+
+`src/part3.py` runs it and `src/rerank.py` holds MMR and the metrics. Mult-VAE (Part 2 settings,
+seeds 0, 1, 2) gives each test user its 100 best unrated movies; MMR (Lecture 5.1, slide 9) picks
+10 of them, trading Mult-VAE's score against genre similarity (cosine on the 18-genre vectors, as in the
+lecture) with
+lambda = 1.0, 0.9, ..., 0.0. Outputs: the `Part 3A - Diversity` rows of `results/results.csv`,
+`results/part3_sweep.csv` and `figures/part3_frontier.png`.
+
+Unit test (reproduces the Lecture 5.1 MMR example, then checks MMR and the metrics against slow
+literal versions): `python -m tests.check_mmr`.

@@ -20,6 +20,9 @@ SHEET_COLUMNS = {
     "Part 2 - Disaggregated": ["Model", "Breakdown dimension", "Group", "Definition / threshold",
                                *_METRICS, "Seed(s)", "Notes"],
     "Part 2 - Sparsity": ["Model", "Training interactions (%)", *_METRICS, "Seed(s)", "Notes"],
+    "Part 3A - Diversity": ["Base model", "Re-ranking method", "Trade-off parameter", "Item distance",
+                            "Precision@10", "Recall@10", "NDCG@10", "Intra-list diversity",
+                            "Catalogue coverage", "Gini", "Calibration error", "Notes"],
 }
 
 

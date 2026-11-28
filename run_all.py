@@ -2,7 +2,7 @@
 
 Usage:
     python run_all.py --data-dir data/ml-1m                  # everything (the report's numbers)
-    python run_all.py --data-dir data/ml-1m --skip-mult-vae  # quick run without Mult-VAE
+    python run_all.py --data-dir data/ml-1m --skip-mult-vae  # quick run without Mult-VAE (and Part 3)
 """
 import argparse
 import json
@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from src import als, baselines, explore, markov, part2, split
+from src import als, baselines, explore, markov, part2, part3, split
 from src.data import load_all
 from src.results import SHEET_COLUMNS, write_results
 
@@ -67,6 +67,9 @@ def main() -> None:
     print("\nStep 7: Part 2 comparison on test (seeds, disaggregation, sparsity ablation)")
     models = part2.selected_models(results_dir, vae_config, markov_config, als_config)
     result_rows += part2.run(models, movies, data_split)
+
+    print("\nStep 8: Part 3 Track A (MMR genre-diversity re-ranking of Mult-VAE)")
+    result_rows += part3.run(vae_config, movies, data_split, results_dir, figures_dir)
     write_results(result_rows, results_dir / "results.csv")
     results = pd.read_csv(results_dir / "results.csv", keep_default_na=False)
     for sheet, columns in SHEET_COLUMNS.items():
